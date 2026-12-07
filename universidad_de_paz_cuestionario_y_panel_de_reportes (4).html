@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345a">
+  <title>Universidad de Paz | Cuestionario y Panel de Reportes</title>
+
+  <style>
+    :root {
+      --navy: #12345a;
+      --blue: #1e5b91;
+      --gold: #c7a45b;
+      --gold-dark: #a6853f;
+      --ink: #243447;
+      --muted: #64748b;
+      --line: #dbe3ec;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --ok-bg: #e8f6ed;
+      --ok-ink: #176438;
+      --err-bg: #fff0f0;
+      --err-ink: #a12626;
+      --info-bg: #eef5fc;
+      --info-ink: #12345a;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    svg, canvas, img { max-width: 100%; }
+
+    /* Encabezado institucional */
+    .ve-ribbon {
+      width: 100%;
+      height: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(16, 45, 77, .18);
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+    }
+    .ve-ribbon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,.14), rgba(255,255,255,0) 20%, rgba(255,255,255,0) 80%, rgba(255,255,255,.14));
+      pointer-events: none;
+    }
+    .ve-ribbon-band {
+      width: 100%;
+      height: 5px;
+      display: block;
+    }
+    .ve-ribbon-y { background: #F2C037; }
+    .ve-ribbon-b { background: #0C3C8C; }
+    .ve-ribbon-r { background: #C42535; }
+    .ve-ribbon-stars {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .ve-ribbon-bottom {
+      margin-top: 8px;
+      border-bottom: 0;
+      border-top: 1px solid rgba(16, 45, 77, .12);
+      box-shadow: 0 -2px 5px rgba(16, 45, 77, .10);
+    }
+
+    /* Encabezado institucional */
+    .ve-ribbon {
+      width: 100%;
+      height: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, .28);
+      box-shadow: 0 2px 6px rgba(10, 28, 48, .26);
+      z-index: 20;
+    }
+    .ve-ribbon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, .04) 0%,
+        rgba(255, 255, 255, .22) 25%,
+        rgba(255, 255, 255, .05) 50%,
+        rgba(255, 255, 255, .20) 75%,
+        rgba(255, 255, 255, .04) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ve-ribbon-band {
+      width: 100%;
+      height: 5px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .ve-ribbon-y { background: linear-gradient(90deg, #e5b32e 0%, #F2C037 50%, #e5b32e 100%); }
+    .ve-ribbon-b { background: linear-gradient(90deg, #0a3378 0%, #0C3C8C 50%, #0a3378 100%); }
+    .ve-ribbon-r { background: linear-gradient(90deg, #b3202f 0%, #C42535 50%, #b3202f 100%); }
+    .ve-ribbon-stars {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ve-ribbon-stars svg {
+      display: block;
+      filter: drop-shadow(0 0 1.2px rgba(7, 25, 62, .75));
+    }
+    .ve-ribbon-bottom {
+      margin-top: 8px;
+      border-bottom: 0;
+      border-top: 1px solid rgba(18, 52, 90, .18);
+      box-shadow: 0 -2px 6px rgba(10, 28, 48, .12);
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #102d4d, #1c5685);
+      color: #fff;
+      padding: 30px 18px 66px;
+      text-align: center;
+      border-bottom: 5px solid var(--gold);
+    }
+    .seal {
+      width: 88px;
+      height: 88px;
+      border: 2px solid rgba(199, 164, 91, .78);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .18), rgba(16, 45, 77, .38));
+      box-shadow: 0 6px 18px rgba(8, 24, 44, .28), inset 0 0 0 3px rgba(255, 255, 255, .10);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      padding: 6px;
+    }
+    .seal svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(10, 28, 48, .28));
+    }
+    .hero h1 {
+      font-size: clamp(22px, 4vw, 34px);
+      margin: 0 0 8px;
+      letter-spacing: .3px;
+    }
+    .hero p { margin: 0; color: #e5edf6; }
+
+    /* Barra de navegación por pestañas */
+    .nav-wrap {
+      max-width: 1180px;
+      margin: -34px auto 20px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(18, 52, 90, .10);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      flex: 1;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all .2s ease;
+    }
+    .tab-btn:hover { background: #f1f5f9; color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(18, 52, 90, .22);
+    }
+    .tab-badge {
+      background: var(--gold);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .tab-btn:not(.active) .tab-badge {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    /* Contenedores de vistas */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .wrap {
+      max-width: 850px;
+      margin: 0 auto 50px;
+      padding: 0 16px;
+    }
+    .wrap-wide {
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      padding: 0 16px;
+    }
+
+    /* Tarjetas base */
+    .intro, .section, .actions, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(20, 45, 70, .06);
+    }
+    .intro { padding: 20px 22px; margin-bottom: 16px; }
+    .intro strong { color: var(--navy); }
+    .section { padding: 22px; margin: 16px 0; }
+    .section h2 {
+      font-size: 18px;
+      color: var(--navy);
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Campos del formulario */
+    .field { margin: 16px 0; }
+    .field > label, .question { display: block; font-weight: 700; margin-bottom: 8px; }
+    .hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+    input[type=text], input[type=number], input[type=search], select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #9cc5e7;
+      border-color: var(--blue);
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .choice:has(input:checked) { border-color: var(--blue); background: #f0f6fb; }
+    .choice input { margin-top: 4px; accent-color: var(--blue); }
+
+    .actions {
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s ease, transform .1s ease;
+    }
+    button:active { transform: translateY(1px); }
+    .send, .btn-primary { background: var(--navy); color: #fff; }
+    .send:hover, .btn-primary:hover { background: var(--blue); }
+    .reset, .btn-secondary { background: #eef2f6; color: var(--ink); }
+    .reset:hover, .btn-secondary:hover { background: #e2e8f0; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+    .btn-outline:hover { border-color: var(--blue); background: #f8fafc; }
+    .btn-outline.active-toggle {
+      background: var(--info-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .btn-danger {
+      background: #fff0f0;
+      color: #a12626;
+      border: 1px solid #f5c2c2;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-demo-fill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .btn-demo-fill:hover { background: #fde68a; }
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .status {
+      width: 100%;
+      font-weight: 700;
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .status.ok { display: block; background: var(--ok-bg); color: var(--ok-ink); }
+    .status.err { display: block; background: var(--err-bg); color: var(--err-ink); }
+    .status.info { display: block; background: var(--info-bg); color: var(--info-ink); }
+
+    /* ==================== DASHBOARD / PANEL DE REPORTES ==================== */
+    .dash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .dash-title-group h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--navy);
+    }
+    .dash-title-group p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dash-banner {
+      margin-bottom: 16px;
+      display: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .dash-banner.show { display: block; }
+    .dash-banner.ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid #b7e4c7; }
+    .dash-banner.info { background: var(--info-bg); color: var(--info-ink); border: 1px solid #bfd7ed; }
+    .dash-banner.err { background: var(--err-bg); color: var(--err-ink); border: 1px solid #f5c2c2; }
+
+    /* Filtros */
+    .filters-card {
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .filter-item label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 6px;
+    }
+
+    /* Tarjetas KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(20, 45, 70, .05);
+    }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card.blue { border-top-color: var(--blue); }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 6px 0 2px;
+      line-height: 1.1;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Mapa Interactivo */
+    .map-card {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-header h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--navy);
+    }
+    .card-header span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .svg-map-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #e7f2fa 0%, #dcebf7 100%);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 460px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    #veSvgMap {
+      display: block;
+      width: 100%;
+      height: 480px;
+      cursor: grab;
+    }
+    #veSvgMap:active { cursor: grabbing; }
+    .state-poly {
+      cursor: pointer;
+      transition: fill .22s ease, opacity .22s ease, stroke-width .18s ease, filter .2s ease;
+    }
+    .state-poly:hover {
+      stroke: #ffffff !important;
+      stroke-width: 2.2 !important;
+      filter: drop-shadow(0 0 6px rgba(18, 52, 90, 0.45));
+    }
+    .state-poly.dimmed {
+      opacity: 0.48;
+    }
+    .state-poly.selected {
+      fill: #d97706 !important;
+      stroke: #12345a !important;
+      stroke-width: 2.8 !important;
+      opacity: 1 !important;
+      filter: drop-shadow(0 4px 10px rgba(18, 52, 90, 0.4));
+    }
+    .state-label {
+      pointer-events: none;
+      font-family: Arial, Helvetica, sans-serif;
+      text-anchor: middle;
+      dominant-baseline: central;
+      transition: opacity .2s ease;
+    }
+    .selected-state-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 6;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(18, 52, 90, 0.95);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(18, 52, 90, .25);
+      font-size: 13px;
+    }
+    .selected-state-banner.show { display: inline-flex; }
+    .selected-state-banner strong { color: #f3d58d; }
+    .selected-state-banner button {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+      background: var(--gold);
+      color: #12345a;
+    }
+    .selected-state-banner button:hover { background: #e0be70; }
+    .map-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 5;
+    }
+    .map-ctrl-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      border: 1px solid var(--line);
+      font-size: 17px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 8px rgba(18, 52, 90, .12);
+    }
+    .map-ctrl-btn:hover { background: #fff; border-color: var(--blue); color: var(--blue); }
+    .map-reset-filter {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 5;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(18, 52, 90, .2);
+      display: none;
+    }
+    .map-reset-filter.show { display: inline-flex; align-items: center; gap: 6px; }
+    .map-reset-filter:hover { background: var(--blue); }
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .map-legend strong { display: block; margin-bottom: 3px; color: var(--navy); }
+    .legend-row { display: flex; align-items: center; gap: 7px; }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(18, 52, 90, .3);
+    }
+    .map-tooltip {
+      position: absolute;
+      z-index: 10;
+      pointer-events: none;
+      background: rgba(18, 52, 90, 0.96);
+      color: #fff;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(10, 28, 48, .25);
+      font-size: 12px;
+      min-width: 195px;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity .15s ease;
+    }
+    .map-tooltip.show { opacity: 1; }
+    .map-tooltip h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: #f3d58d;
+      border-bottom: 1px solid rgba(255, 255, 255, .18);
+      padding-bottom: 4px;
+    }
+    .map-tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 2px 0;
+    }
+
+    /* Ranking lateral de estados */
+    .ranking-panel {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      max-height: 480px;
+    }
+    .ranking-panel h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+    .ranking-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .ranking-list {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+      flex: 1;
+    }
+    .ranking-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .ranking-item:hover { border-color: var(--blue); background: #f0f6fb; }
+    .ranking-item.active { border-color: var(--navy); background: #e8f1fa; }
+    .ranking-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .ranking-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .ranking-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--blue));
+      border-radius: 999px;
+      transition: width .3s ease;
+    }
+    .ranking-item.active .ranking-bar-fill {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    }
+
+    /* Cuadrícula de gráficos */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .chart-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-card.full-span {
+      grid-column: span 2;
+    }
+    .chart-box {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+    .chart-box.tall {
+      height: 360px;
+    }
+
+    /* Respuestas abiertas (cualitativas) */
+    .qual-card {
+      padding: 20px;
+    }
+    .qual-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .qual-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .qual-tab {
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #eef2f6;
+      color: var(--ink);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .qual-tab.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    .qual-search {
+      max-width: 280px;
+      width: 100%;
+    }
+    .qual-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .qual-item {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 15px;
+      background: #fbfdff;
+    }
+    .qual-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .qual-meta strong { color: var(--navy); font-size: 13px; }
+    .qual-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 22px 16px 18px;
+    }
+
+    /* ==================== RESPONSIVIDAD (TABLET Y CELULAR) ==================== */
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
+      .chart-card.full-span { grid-column: span 1; }
+    }
+
+    @media (max-width: 900px) {
+      .map-layout { grid-template-columns: 1fr; }
+      .ranking-panel { max-height: 280px; }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 22px 14px 54px;
+      }
+      .seal {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 10px;
+        padding: 5px;
+      }
+      .hero h1 { font-size: clamp(20px, 5.5vw, 26px); }
+      .hero p { font-size: 13.5px; }
+
+      /* Barra segmentada táctil 50%/50% */
+      .nav-wrap {
+        margin: -28px auto 16px;
+        padding: 0 12px;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding: 6px;
+        max-width: 100%;
+      }
+      .tab-btn {
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 13.5px;
+        gap: 5px;
+        white-space: nowrap;
+      }
+
+      .wrap, .wrap-wide {
+        padding: 0 12px;
+        margin-bottom: 36px;
+      }
+      .intro, .section, .actions, .card {
+        border-radius: 12px;
+      }
+      .intro, .section { padding: 16px; }
+      .section h2 { font-size: 16.5px; margin-bottom: 14px; }
+
+      /* Evitar auto-zoom en Safari/iOS y mejorar áreas táctiles */
+      input[type=text], input[type=number], input[type=search], select, textarea {
+        font-size: 16px;
+        padding: 12px;
+      }
+      .grid, .choices, .qual-list {
+        grid-template-columns: 1fr;
+      }
+      .choice {
+        padding: 12px;
+        min-height: 46px;
+        align-items: center;
+      }
+      .choice input {
+        width: 18px;
+        height: 18px;
+        margin-top: 0;
+        flex-shrink: 0;
+      }
+
+      /* Acciones del formulario apiladas en móvil */
+      .actions {
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .actions > div {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 10px !important;
+        width: 100%;
+      }
+      .actions button {
+        width: 100%;
+        min-height: 46px;
+        font-size: 15px;
+      }
+      #sendBtn { order: -1; }
+
+      /* Toolbar del Dashboard en grid responsivo */
+      .dash-toolbar {
+        padding: 14px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .dash-title-group h2 { font-size: 18px; }
+      .toolbar-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+      .toolbar-actions button {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 10px;
+        font-size: 12.5px;
+        line-height: 1.25;
+        white-space: normal;
+        text-align: center;
+      }
+      #genDemo50Btn { grid-column: 1 / -1; }
+
+      /* Filtros en 1 columna */
+      .filters-card { padding: 14px; }
+      .filters-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      #clearFiltersBtn { min-height: 44px; }
+
+      /* KPIs en 2 columnas y 5ta tarjeta a ancho completo */
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpi-card { padding: 13px; }
+      .kpi-card:nth-child(5) { grid-column: 1 / -1; }
+      .kpi-value { font-size: 24px; }
+      .kpi-label { font-size: 11px; }
+
+      /* Mapa SVG móvil */
+      .map-card { padding: 14px; }
+      .card-header h3 { font-size: 15.5px; }
+      .card-header span { font-size: 12px; }
+      .svg-map-wrap { min-height: 340px; }
+      #veSvgMap { height: 350px; }
+      .selected-state-banner {
+        top: 8px;
+        left: 8px;
+        right: 54px;
+        padding: 7px 10px;
+        font-size: 12px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .map-controls {
+        top: 8px;
+        right: 8px;
+      }
+      .map-legend {
+        bottom: 8px;
+        left: 8px;
+        padding: 6px 9px;
+        font-size: 10.5px;
+        line-height: 1.35;
+      }
+      .map-tooltip {
+        min-width: 165px;
+        max-width: calc(100% - 20px);
+        font-size: 11.5px;
+        padding: 8px 10px;
+      }
+
+      /* Gráficos Chart.js en móvil */
+      .chart-card { padding: 14px; }
+      .chart-box { height: 260px; }
+      .chart-box.tall { height: 300px; }
+
+      /* Visor de respuestas abiertas en móvil */
+      .qual-card { padding: 14px; }
+      .qual-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .qual-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+      .qual-tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 40px;
+        font-size: 12.5px;
+      }
+      .qual-search { max-width: 100%; }
+      .qual-list { max-height: 380px; }
+    }
+
+    @media (max-width: 380px) {
+      .toolbar-actions {
+        grid-template-columns: 1fr;
+      }
+      .tab-btn {
+        font-size: 12.5px;
+        padding: 8px 6px;
+      }
+      #veSvgMap { height: 320px; }
+      .svg-map-wrap { min-height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cintillo superior sutil con la bandera de Venezuela -->
+  <div class="ve-ribbon" aria-hidden="true">
+    <span class="ve-ribbon-band ve-ribbon-y"></span>
+    <span class="ve-ribbon-band ve-ribbon-b"></span>
+    <span class="ve-ribbon-band ve-ribbon-r"></span>
+    <div class="ve-ribbon-stars">
+      <svg width="112" height="15" viewBox="0 0 112 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#FFFFFF" opacity="0.95">
+          <polygon points="18,9.1 18.4,10.1 19.5,10.1 18.6,10.7 18.9,11.7 18,11.1 17.1,11.7 17.4,10.7 16.5,10.1 17.6,10.1" transform="translate(0,-1.8)"/>
+          <polygon points="29,7.6 29.4,8.6 30.5,8.6 29.6,9.2 29.9,10.2 29,9.6 28.1,10.2 28.4,9.2 27.5,8.6 28.6,8.6" transform="translate(0,-1.2)"/>
+          <polygon points="40,6.6 40.4,7.6 41.5,7.6 40.6,8.2 40.9,9.2 40,8.6 39.1,9.2 39.4,8.2 38.5,7.6 39.6,7.6" transform="translate(0,-0.8)"/>
+          <polygon points="51,6.1 51.4,7.1 52.5,7.1 51.6,7.7 51.9,8.7 51,8.1 50.1,8.7 50.4,7.7 49.5,7.1 50.6,7.1" transform="translate(0,-0.6)"/>
+          <polygon points="61,6.1 61.4,7.1 62.5,7.1 61.6,7.7 61.9,8.7 61,8.1 60.1,8.7 60.4,7.7 59.5,7.1 60.6,7.1" transform="translate(0,-0.6)"/>
+          <polygon points="72,6.6 72.4,7.6 73.5,7.6 72.6,8.2 72.9,9.2 72,8.6 71.1,9.2 71.4,8.2 70.5,7.6 71.6,7.6" transform="translate(0,-0.8)"/>
+          <polygon points="83,7.6 83.4,8.6 84.5,8.6 83.6,9.2 83.9,10.2 83,9.6 82.1,10.2 82.4,9.2 81.5,8.6 82.6,8.6" transform="translate(0,-1.2)"/>
+          <polygon points="94,9.1 94.4,10.1 95.5,10.1 94.6,10.7 94.9,11.7 94,11.1 93.1,11.7 93.4,10.7 92.5,10.1 93.6,10.1" transform="translate(0,-1.8)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="seal" aria-hidden="true">
+      <!-- Logo institucional: Paloma blanca de la paz llevando la bandera de Venezuela en el pico -->
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paloma de la paz con la bandera de Venezuela">
+        <defs>
+          <linearGradient id="doveBody" x1="15%" y1="15%" x2="85%" y2="85%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#e3edf7"/>
+          </linearGradient>
+          <linearGradient id="doveWingBack" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#eef4fa"/>
+            <stop offset="100%" stop-color="#cbd9e8"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ala posterior -->
+        <path d="M47 47 C36 30, 22 21, 14 23 C19 33, 27 42, 37 49 Z" fill="url(#doveWingBack)"/>
+
+        <!-- Cola -->
+        <path d="M29 58 L12 65 C15 69, 22 70, 32 66 Z" fill="#dbe6f2"/>
+
+        <!-- Cuerpo y cabeza de la paloma -->
+        <path d="M28 60 C34 50, 44 45, 55 46 C60 40, 65 37, 70 39 C74 41, 74 46, 70 49 C67 52, 65 57, 58 62 C49 69, 36 69, 28 60 Z" fill="url(#doveBody)"/>
+
+        <!-- Ala principal en vuelo -->
+        <path d="M51 50 C44 33, 33 17, 21 15 C23 26, 29 38, 39 48 C43 52, 47 54, 52 54 Z" fill="#ffffff"/>
+        <path d="M48 49 C42 36, 34 25, 25 21" stroke="#d4e2f0" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+
+        <!-- Ojo y pico -->
+        <circle cx="67.5" cy="42.5" r="1.35" fill="#12345a"/>
+        <path d="M72.5 42.8 L78.5 44.5 L72.2 46.2 Z" fill="#c7a45b"/>
+
+        <!-- Bandera / cinta ondeante de Venezuela sostenida en el pico -->
+        <g transform="translate(0, 0.5)">
+          <!-- Franja amarilla -->
+          <path d="M77.5 44.2 C82.5 41.2, 87.5 46.2, 93.5 43.2 L92.6 46.8 C87.2 49.5, 82.5 44.8, 77.4 47.2 Z" fill="#e8c547"/>
+          <!-- Franja azul -->
+          <path d="M77.4 47.2 C82.5 44.8, 87.2 49.5, 92.6 46.8 L91.7 50.4 C86.8 52.8, 82.3 48.4, 77.3 50.3 Z" fill="#1e4d8c"/>
+          <!-- Franja roja -->
+          <path d="M77.3 50.3 C82.3 48.4, 86.8 52.8, 91.7 50.4 L90.8 53.9 C86.4 56.1, 82.1 51.9, 77.2 53.4 Z" fill="#b8323c"/>
+          <!-- Micro arco de estrellas blancas sobre la franja azul -->
+          <circle cx="81.2" cy="48.5" r="0.55" fill="#ffffff"/>
+          <circle cx="83.1" cy="48.0" r="0.55" fill="#ffffff"/>
+          <circle cx="85.1" cy="48.1" r="0.55" fill="#ffffff"/>
+          <circle cx="87.0" cy="48.6" r="0.55" fill="#ffffff"/>
+          <circle cx="88.8" cy="49.2" r="0.55" fill="#ffffff"/>
+        </g>
+
+        <!-- Destello dorado sutil en la base -->
+        <path d="M35 76 Q50 82 65 76" stroke="rgba(199, 164, 91, 0.55)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <h1>Universidad de Paz y Convivencia Democrática</h1>
+    <p>Cuestionario universitario sobre la paz y la convivencia democrática</p>
+  </header>
+
+  <!-- Navegación principal -->
+  <nav class="nav-wrap" aria-label="Vistas principales">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabFormBtn" data-view="viewForm">
+        📝 Cuestionario
+      </button>
+      <button type="button" class="tab-btn" id="tabDashBtn" data-view="viewDash">
+        📊 Panel de Reportes <span class="tab-badge" id="navCountBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== VISTA 1: CUESTIONARIO ORIGINAL ==================== -->
+  <main id="viewForm" class="view active wrap">
+    <div class="intro">
+      <strong>Tu opinión es importante.</strong>
+      <p>Este instrumento recoge percepciones y propuestas ciudadanas para contribuir a la promoción de la paz y la convivencia democrática en Venezuela y en las comunidades.</p>
+      <span class="hint">Completa las preguntas y pulsa «Enviar respuestas» al finalizar. Los campos marcados con * son obligatorios.</span>
+    </div>
+
+    <form id="survey">
+      <section class="section">
+        <h2>1. Información personal</h2>
+        <div class="field"><label for="nombre">Nombre y apellidos *</label><input id="nombre" name="nombre" type="text" required maxlength="150"></div>
+        <div class="grid">
+          <div class="field"><label for="edad">1.a. Edad *</label><input id="edad" name="edad" type="number" min="1" max="120" required></div>
+          <div class="field"><label for="genero">1.b. Género *</label><select id="genero" name="genero" required><option value="">Seleccione...</option><option>Femenino</option><option>Masculino</option><option>Otro</option><option>Prefiero no responder</option></select></div>
+        </div>
+        <div class="field"><label for="ocupacion">1.c. Ocupación *</label><input id="ocupacion" name="ocupacion" type="text" required maxlength="150"></div>
+      </section>
+
+      <section class="section">
+        <h2>2. Residencia</h2>
+        <p class="hint">Seleccione primero el estado. El sistema cargará automáticamente sus municipios y, después, las parroquias correspondientes. La localidad se escribe manualmente.</p>
+        <div class="grid">
+          <div class="field"><label for="estado">2.a. Estado *</label><select id="estado" name="estado" required><option value="">Cargando estados...</option></select></div>
+          <div class="field"><label for="municipio">2.b. Municipio *</label><select id="municipio" name="municipio" required disabled><option value="">Seleccione primero un estado</option></select></div>
+          <div class="field"><label for="parroquia">2.c. Parroquia *</label><select id="parroquia" name="parroquia" required disabled><option value="">Seleccione primero un municipio</option></select></div>
+          <div class="field"><label for="localidad">2.d. Localidad *</label><input id="localidad" name="localidad" type="text" required maxlength="150" placeholder="Ej. sector, barrio, urbanización o comunidad"></div>
+        </div>
+        <div id="geoStatus" class="hint" role="status" aria-live="polite">Cargando división político-territorial de Venezuela...</div>
+      </section>
+
+      <section class="section">
+        <h2>3. Conocimiento del programa</h2>
+        <div class="field"><label for="conocio">¿Cómo se enteró del programa universitario de formación en Convivencia y Paz Democrática? *</label><textarea id="conocio" name="conocio" required></textarea></div>
+      </section>
+
+      <section class="section">
+        <h2>4. Importancia de la paz</h2>
+        <div class="field"><span class="question">¿Qué tan importante es para usted la paz y la convivencia democrática? *</span>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="importancia" value="Muy importante" required> Muy importante</label>
+            <label class="choice"><input type="radio" name="importancia" value="Algo importante"> Algo importante</label>
+            <label class="choice"><input type="radio" name="importancia" value="Poco importante"> Poco importante</label>
+            <label class="choice"><input type="radio" name="importancia" value="Nada importante"> Nada importante</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>5. Actores que promueven la paz</h2>
+        <div class="field"><span class="question">¿Quiénes considera usted que trabajan más para promover y garantizar la paz y la convivencia democrática? *</span><span class="hint">Puede seleccionar varias opciones.</span>
+          <div class="choices" id="actores">
+            <label class="choice"><input type="checkbox" name="actores" value="El gobierno"> El gobierno</label>
+            <label class="choice"><input type="checkbox" name="actores" value="La oposición"> La oposición</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Los partidos políticos"> Los partidos políticos</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Los Tribunales"> Los Tribunales</label>
+            <label class="choice"><input type="checkbox" name="actores" value="El Poder Moral"> El Poder Moral</label>
+            <label class="choice"><input type="checkbox" name="actores" value="El Poder Popular"> El Poder Popular</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Las Iglesias"> Las Iglesias</label>
+            <label class="choice"><input type="checkbox" name="actores" value="La Fuerza Armada"> La Fuerza Armada</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Los Empresarios"> Los Empresarios</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Las Universidades"> Las Universidades</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Los Medios de Comunicación"> Los Medios de Comunicación</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Las Redes Sociales"> Las Redes Sociales</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Todos"> Todos</label>
+            <label class="choice"><input type="checkbox" name="actores" value="Ninguno"> Ninguno</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>6. Propuestas para Venezuela</h2>
+        <div class="field"><label for="venezuela">Como ciudadano, mencione alguna recomendación que daría para mejorar la paz y la convivencia democrática en Venezuela. *</label><textarea id="venezuela" name="venezuela" required></textarea></div>
+      </section>
+
+      <section class="section">
+        <h2>7. Propuestas para la comunidad</h2>
+        <div class="field"><label for="comunidad">Como ciudadano, mencione alguna recomendación que daría para mejorar la paz y la convivencia democrática en su comunidad. *</label><textarea id="comunidad" name="comunidad" required></textarea></div>
+      </section>
+
+      <section class="section">
+        <h2>8. Participación de las universidades</h2>
+        <div class="field"><label for="universidades">¿Qué opinión le merece que las universidades estén participando para ayudar a la promoción y fortalecimiento de la paz y la convivencia democrática? *</label><textarea id="universidades" name="universidades" required></textarea></div>
+      </section>
+
+      <section class="section">
+        <h2>9. Voluntariado ciudadano</h2>
+        <div class="field"><span class="question">¿Estaría dispuesto a participar sin postura política/partidista como voluntario en favor de la paz y la convivencia democrática? *</span>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="voluntario" value="Sí" required> Sí</label>
+            <label class="choice"><input type="radio" name="voluntario" value="No"> No</label>
+            <label class="choice"><input type="radio" name="voluntario" value="Ns/nc"> Ns/nc</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>10. Formación académica</h2>
+        <div class="field"><span class="question">¿Estaría dispuesto a participar en nuevos programas de formación académica en favor de la paz y la convivencia democrática? *</span>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="formacion" value="Definitivamente" required> Definitivamente</label>
+            <label class="choice"><input type="radio" name="formacion" value="Posiblemente"> Posiblemente</label>
+            <label class="choice"><input type="radio" name="formacion" value="No creo"> No creo</label>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="reset" type="reset">Limpiar formulario</button>
+          <button class="btn-demo-fill" id="fillDemoFormBtn" type="button">⚡ Llenar con datos de prueba</button>
+        </div>
+        <button class="send" id="sendBtn" type="submit">Enviar respuestas</button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </div>
+    </form>
+  </main>
+
+  <!-- ==================== VISTA 2: PANEL DE REPORTES (DASHBOARD) ==================== -->
+  <section id="viewDash" class="view wrap-wide" aria-label="Panel de Reportes">
+    <!-- Barra de herramientas -->
+    <div class="card dash-toolbar">
+      <div class="dash-title-group">
+        <h2>Panel de Reportes y Estadísticas</h2>
+        <p id="dashSubtitle">Visualización interactiva de resultados por respuesta y distribución territorial.</p>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn-primary" id="genDemo50Btn">🧪 Generar datos demo (50 respuestas)</button>
+        <button type="button" class="btn-outline" id="addDemo15Btn">➕ Agregar +15 respuestas demo</button>
+        <button type="button" class="btn-danger" id="clearDemoBtn">🗑️ Limpiar datos demo</button>
+        <button type="button" class="btn-secondary" id="syncSheetsBtn">🔄 Sincronizar Sheets</button>
+        <button type="button" class="btn-gold" id="exportCsvBtn">📥 Exportar CSV</button>
+      </div>
+    </div>
+
+    <div id="dashBanner" class="dash-banner" role="status" aria-live="polite"></div>
+
+    <!-- Filtros interactivos -->
+    <div class="card filters-card">
+      <div class="filters-grid">
+        <div class="filter-item">
+          <label for="filterEstado">Filtrar por Estado</label>
+          <select id="filterEstado">
+            <option value="">Todos los estados</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterGenero">Filtrar por Género</label>
+          <select id="filterGenero">
+            <option value="">Todos los géneros</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Otro">Otro</option>
+            <option value="Prefiero no responder">Prefiero no responder</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterVoluntario">Disposición al Voluntariado</label>
+          <select id="filterVoluntario">
+            <option value="">Todas las opciones</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+            <option value="Ns/nc">Ns/nc</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn-secondary" id="clearFiltersBtn" style="width:100%;">
+            ✕ Ver todo el país / Limpiar filtros
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjetas KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Respuestas</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">0 reales · 0 demo</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Edad Promedio</div>
+        <div class="kpi-value" id="kpiEdad">0</div>
+        <div class="kpi-sub">Años cumplidos</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Paz "Muy Importante"</div>
+        <div class="kpi-value" id="kpiImportancia">0%</div>
+        <div class="kpi-sub">Valoración prioritaria</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Voluntariado ("Sí")</div>
+        <div class="kpi-value" id="kpiVoluntario">0%</div>
+        <div class="kpi-sub">Disposición ciudadana</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Entidades Participantes</div>
+        <div class="kpi-value" id="kpiEstados">0 / 25</div>
+        <div class="kpi-sub">24 estados + Guayana Esequiba</div>
+      </div>
+    </div>
+
+    <!-- Mapa Interactivo de Venezuela con Guayana Esequiba -->
+    <div class="card map-card">
+      <div class="card-header">
+        <h3>🗺️ Mapa Interactivo de Venezuela y Guayana Esequiba por Estado</h3>
+        <span>Haz clic en cualquier estado para seleccionarlo y filtrar todo el reporte · Arrastra o usa zoom</span>
+      </div>
+      <div class="map-layout">
+        <div class="svg-map-wrap" id="svgMapWrap">
+          <div class="selected-state-banner" id="selectedStateBanner">
+            <span>Estado seleccionado: <strong id="selectedStateName"></strong></span>
+            <button type="button" id="mapResetFilterBtn">✕ Ver todo el país</button>
+          </div>
+
+          <div class="map-controls" aria-label="Controles de zoom del mapa">
+            <button type="button" class="map-ctrl-btn" id="zoomInBtn" title="Acercar">+</button>
+            <button type="button" class="map-ctrl-btn" id="zoomOutBtn" title="Alejar">−</button>
+            <button type="button" class="map-ctrl-btn" id="zoomResetBtn" title="Restablecer vista">⟲</button>
+          </div>
+
+          <svg id="veSvgMap" viewBox="0 0 860 620" role="img" aria-label="Mapa interactivo de los 24 estados de Venezuela y la Guayana Esequiba">
+            <defs>
+              <pattern id="esequiboHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#12345a" stroke-width="1.4" stroke-opacity="0.28" />
+              </pattern>
+              <filter id="mapDropShadow" x="-4%" y="-4%" width="108%" height="108%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#12345a" flood-opacity="0.16" />
+              </filter>
+            </defs>
+
+            <!-- Capa transformable para pan y zoom -->
+            <g id="mapViewport">
+              <g id="mapGraticule"></g>
+              <g id="mapStatesLayer" filter="url(#mapDropShadow)"></g>
+              <g id="mapWaterLayer"></g>
+              <g id="mapLabelsLayer"></g>
+            </g>
+
+            <!-- Título cartográfico y Brújula -->
+            <g transform="translate(20, 568)" pointer-events="none">
+              <text x="0" y="0" fill="#12345a" font-size="13" font-weight="700" opacity="0.85">REPÚBLICA BOLIVARIANA DE VENEZUELA</text>
+              <text x="0" y="16" fill="#64748b" font-size="11">División político-territorial · 24 Estados + Guayana Esequiba</text>
+            </g>
+            <g transform="translate(808, 560)" pointer-events="none" opacity="0.88">
+              <circle cx="0" cy="0" r="22" fill="#ffffff" fill-opacity="0.85" stroke="#cbd5e1" stroke-width="1" />
+              <polygon points="0,-16 4,-2 0,-5 -4,-2" fill="#12345a" />
+              <polygon points="0,16 4,2 0,5 -4,2" fill="#c7a45b" />
+              <text x="0" y="-25" text-anchor="middle" fill="#12345a" font-size="11" font-weight="700">N</text>
+            </g>
+          </svg>
+
+          <div class="map-tooltip" id="mapTooltip" aria-hidden="true"></div>
+
+          <div class="map-legend">
+            <strong>Escala de Respuestas</strong>
+            <div class="legend-row"><span class="legend-dot" style="background:#e2e8f0"></span> 0 respuestas</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#bfdbfe"></span> Muy baja (1)</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#60a5fa"></span> Baja (2)</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#2563eb"></span> Media (3 – 4)</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#12345a"></span> Alta (5+)</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#d97706"></span> Seleccionado</div>
+          </div>
+        </div>
+
+        <!-- Ranking lateral interactivo -->
+        <aside class="ranking-panel" aria-label="Ranking de estados participantes">
+          <h4>🏆 Top Estados Participantes</h4>
+          <p class="ranking-sub">Haz clic en un estado para filtrar el reporte</p>
+          <div class="ranking-list" id="rankingList"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Gráficos estadísticos (2 columnas) -->
+    <div class="charts-grid">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>4. Importancia de la Paz</h3>
+          <span>Distribución porcentual</span>
+        </div>
+        <div class="chart-box"><canvas id="chartImportancia"></canvas></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>9. Voluntariado Ciudadano</h3>
+          <span>Disposición sin postura partidista</span>
+        </div>
+        <div class="chart-box"><canvas id="chartVoluntario"></canvas></div>
+      </div>
+
+      <div class="card chart-card full-span">
+        <div class="card-header">
+          <h3>5. Actores que Promueven la Paz</h3>
+          <span>Selección múltiple (ordenado de mayor a menor frecuencia)</span>
+        </div>
+        <div class="chart-box tall"><canvas id="chartActores"></canvas></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>10. Interés en Formación Académica</h3>
+          <span>Participación en nuevos programas</span>
+        </div>
+        <div class="chart-box"><canvas id="chartFormacion"></canvas></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>1.b. Distribución por Género</h3>
+          <span>Perfil demográfico</span>
+        </div>
+        <div class="chart-box"><canvas id="chartGenero"></canvas></div>
+      </div>
+
+      <div class="card chart-card full-span">
+        <div class="card-header">
+          <h3>1.a. Distribución por Rango de Edad</h3>
+          <span>Grupos etarios de los participantes</span>
+        </div>
+        <div class="chart-box"><canvas id="chartEdad"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Sección de Respuestas Abiertas (Cualitativas) -->
+    <div class="card qual-card">
+      <div class="card-header">
+        <h3>💬 Respuestas Abiertas y Propuestas Ciudadanas</h3>
+        <span id="qualCount">0 registros</span>
+      </div>
+      <div class="qual-controls">
+        <div class="qual-tabs" id="qualTabs">
+          <button type="button" class="qual-tab active" data-field="venezuela">6. Propuestas Venezuela</button>
+          <button type="button" class="qual-tab" data-field="comunidad">7. Propuestas Comunidad</button>
+          <button type="button" class="qual-tab" data-field="universidades">8. Opinión Universidades</button>
+          <button type="button" class="qual-tab" data-field="conocio">3. Conocimiento del Programa</button>
+        </div>
+        <input type="search" id="qualSearch" class="qual-search" placeholder="Buscar palabra clave, estado o nombre...">
+      </div>
+      <div class="qual-list" id="qualList"></div>
+    </div>
+  </section>
+
+  <footer>Programa Universidad de Paz y Convivencia Democrática · Muchas gracias por participar.</footer>
+
+  <!-- Cintillo inferior sutil con la bandera de Venezuela -->
+  <div class="ve-ribbon ve-ribbon-bottom" aria-hidden="true">
+    <span class="ve-ribbon-band ve-ribbon-y"></span>
+    <span class="ve-ribbon-band ve-ribbon-b"></span>
+    <span class="ve-ribbon-band ve-ribbon-r"></span>
+    <div class="ve-ribbon-stars">
+      <svg width="112" height="15" viewBox="0 0 112 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#FFFFFF" opacity="0.95">
+          <polygon points="18,9.1 18.4,10.1 19.5,10.1 18.6,10.7 18.9,11.7 18,11.1 17.1,11.7 17.4,10.7 16.5,10.1 17.6,10.1" transform="translate(0,-1.8)"/>
+          <polygon points="29,7.6 29.4,8.6 30.5,8.6 29.6,9.2 29.9,10.2 29,9.6 28.1,10.2 28.4,9.2 27.5,8.6 28.6,8.6" transform="translate(0,-1.2)"/>
+          <polygon points="40,6.6 40.4,7.6 41.5,7.6 40.6,8.2 40.9,9.2 40,8.6 39.1,9.2 39.4,8.2 38.5,7.6 39.6,7.6" transform="translate(0,-0.8)"/>
+          <polygon points="51,6.1 51.4,7.1 52.5,7.1 51.6,7.7 51.9,8.7 51,8.1 50.1,8.7 50.4,7.7 49.5,7.1 50.6,7.1" transform="translate(0,-0.6)"/>
+          <polygon points="61,6.1 61.4,7.1 62.5,7.1 61.6,7.7 61.9,8.7 61,8.1 60.1,8.7 60.4,7.7 59.5,7.1 60.6,7.1" transform="translate(0,-0.6)"/>
+          <polygon points="72,6.6 72.4,7.6 73.5,7.6 72.6,8.2 72.9,9.2 72,8.6 71.1,9.2 71.4,8.2 70.5,7.6 71.6,7.6" transform="translate(0,-0.8)"/>
+          <polygon points="83,7.6 83.4,8.6 84.5,8.6 83.6,9.2 83.9,10.2 83,9.6 82.1,10.2 82.4,9.2 81.5,8.6 82.6,8.6" transform="translate(0,-1.2)"/>
+          <polygon points="94,9.1 94.4,10.1 95.5,10.1 94.6,10.7 94.9,11.7 94,11.1 93.1,11.7 93.4,10.7 92.5,10.1 93.6,10.1" transform="translate(0,-1.8)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN GENERAL
+    // =========================================================================
+    // Pega aquí la URL de implementación de tu aplicación web de Google Apps Script.
+    const GOOGLE_SCRIPT_URL = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
+    const STORAGE_KEY = "upaz_cuestionario_respuestas_v1";
+    const DEMO_STORAGE_KEY = "upaz_cuestionario_demo_v1";
+    const GEO_API = "https://api.openadmindata.org/api/v1/ve/";
+
+    // Polígonos geográficos (lat, lng) de las 25 entidades territoriales de Venezuela
+    const VENEZUELA_STATE_POLYGONS = {
+      "Zulia": {
+        label: [10.05, -72.15],
+        coords: [
+          [11.85, -71.33], [11.35, -72.25], [10.85, -72.80], [10.05, -73.00], [9.15, -73.35],
+          [8.60, -72.60], [8.55, -71.85], [8.95, -71.25], [9.45, -70.95], [9.95, -70.80],
+          [10.45, -70.95], [10.85, -71.25], [11.10, -71.40], [11.55, -71.65]
+        ]
+      },
+      "Falcón": {
+        label: [11.10, -69.65],
+        coords: [
+          [10.85, -71.25], [11.40, -70.30], [12.18, -70.05], [12.12, -69.75], [11.50, -69.55],
+          [11.15, -68.35], [10.75, -68.25], [10.65, -68.85], [10.50, -69.55], [10.45, -70.95]
+        ]
+      },
+      "Lara": {
+        label: [10.05, -69.70],
+        coords: [
+          [10.45, -70.95], [10.50, -69.55], [10.65, -68.85], [10.15, -69.05], [9.75, -69.10],
+          [9.55, -69.65], [9.65, -70.25], [9.95, -70.80]
+        ]
+      },
+      "Yaracuy": {
+        label: [10.35, -68.72],
+        coords: [
+          [10.65, -68.85], [10.75, -68.25], [10.35, -68.30], [9.95, -68.75], [10.15, -69.05]
+        ]
+      },
+      "Carabobo": {
+        label: [10.18, -68.02],
+        coords: [
+          [10.55, -68.25], [10.52, -67.72], [9.95, -67.68], [9.85, -68.15], [10.35, -68.30]
+        ]
+      },
+      "Aragua": {
+        label: [10.05, -67.32],
+        coords: [
+          [10.52, -67.72], [10.54, -67.15], [10.22, -67.08], [9.65, -66.95], [9.55, -67.65], [9.95, -67.68]
+        ]
+      },
+      "La Guaira": {
+        label: [10.68, -66.85],
+        coords: [
+          [10.66, -67.25], [10.70, -66.45], [10.52, -66.45], [10.54, -67.15]
+        ]
+      },
+      "Distrito Capital": {
+        label: [10.44, -66.96],
+        coords: [
+          [10.54, -67.15], [10.53, -66.76], [10.32, -66.76], [10.32, -67.12]
+        ]
+      },
+      "Miranda": {
+        label: [10.24, -66.22],
+        coords: [
+          [10.52, -66.76], [10.52, -66.45], [10.62, -66.05], [10.12, -65.45], [9.95, -65.95],
+          [9.95, -66.95], [10.32, -67.12], [10.32, -66.76]
+        ]
+      },
+      "Trujillo": {
+        label: [9.42, -70.50],
+        coords: [
+          [9.95, -70.80], [9.65, -70.25], [9.15, -70.05], [8.95, -70.55], [9.10, -70.95], [9.45, -70.95]
+        ]
+      },
+      "Mérida": {
+        label: [8.62, -71.25],
+        coords: [
+          [9.10, -70.95], [8.95, -70.55], [8.35, -70.85], [8.00, -71.55], [8.55, -71.85], [8.95, -71.25]
+        ]
+      },
+      "Táchira": {
+        label: [7.88, -72.12],
+        coords: [
+          [8.60, -72.60], [8.55, -71.85], [8.00, -71.55], [7.50, -71.65], [7.35, -72.35], [7.85, -72.55]
+        ]
+      },
+      "Portuguesa": {
+        label: [9.12, -69.25],
+        coords: [
+          [9.75, -69.10], [9.65, -68.75], [8.85, -68.65], [8.65, -69.35], [9.15, -70.05], [9.65, -70.25], [9.55, -69.65]
+        ]
+      },
+      "Cojedes": {
+        label: [9.35, -68.35],
+        coords: [
+          [9.95, -68.75], [9.85, -68.15], [9.55, -67.65], [8.85, -67.95], [8.85, -68.65], [9.65, -68.75]
+        ]
+      },
+      "Barinas": {
+        label: [8.35, -70.15],
+        coords: [
+          [9.15, -70.05], [8.65, -69.35], [8.85, -68.65], [8.15, -68.25], [7.65, -69.75],
+          [7.50, -71.65], [8.00, -71.55], [8.35, -70.85], [8.95, -70.55]
+        ]
+      },
+      "Guárico": {
+        label: [8.75, -66.65],
+        coords: [
+          [9.95, -66.95], [9.95, -65.95], [9.75, -65.15], [8.05, -65.15], [7.75, -66.45],
+          [7.95, -67.85], [8.85, -67.95], [9.55, -67.65], [9.65, -66.95]
+        ]
+      },
+      "Apure": {
+        label: [7.05, -69.25],
+        coords: [
+          [7.50, -71.65], [7.65, -69.75], [8.15, -68.25], [7.95, -67.85], [7.75, -66.45],
+          [6.25, -67.45], [6.10, -69.35], [7.05, -70.75], [7.05, -72.05], [7.35, -72.35]
+        ]
+      },
+      "Anzoátegui": {
+        label: [9.05, -64.45],
+        coords: [
+          [10.12, -65.45], [10.22, -64.55], [10.05, -63.95], [9.25, -63.85], [8.35, -63.35],
+          [8.05, -65.15], [9.75, -65.15], [9.95, -65.95]
+        ]
+      },
+      "Sucre": {
+        label: [10.48, -63.20],
+        coords: [
+          [10.55, -64.25], [10.72, -63.00], [10.70, -61.88], [10.42, -62.35], [10.20, -62.95],
+          [10.05, -63.95], [10.22, -64.55]
+        ]
+      },
+      "Nueva Esparta": {
+        label: [11.22, -63.98],
+        coords: [
+          [11.20, -63.82], [11.02, -63.65], [10.82, -63.88], [10.92, -64.22], [11.08, -64.45], [11.14, -64.10]
+        ]
+      },
+      "Monagas": {
+        label: [9.35, -63.15],
+        coords: [
+          [10.05, -63.95], [10.20, -62.95], [10.05, -62.35], [9.15, -62.35], [8.45, -62.65],
+          [8.35, -63.35], [9.25, -63.85]
+        ]
+      },
+      "Delta Amacuro": {
+        label: [8.95, -61.45],
+        coords: [
+          [10.05, -62.35], [9.85, -61.65], [9.25, -60.95], [8.60, -60.05], [8.15, -60.35],
+          [8.20, -61.45], [8.45, -62.65], [9.15, -62.35]
+        ]
+      },
+      "Bolívar": {
+        label: [6.45, -63.45],
+        coords: [
+          [7.75, -66.45], [8.05, -65.15], [8.35, -63.35], [8.45, -62.65], [8.20, -61.45],
+          [7.05, -61.35], [5.95, -61.40], [5.20, -60.75], [4.45, -61.55], [4.15, -62.85],
+          [4.35, -64.35], [5.25, -65.15], [6.05, -66.25], [6.25, -67.45]
+        ]
+      },
+      "Amazonas": {
+        label: [3.45, -66.05],
+        coords: [
+          [6.25, -67.45], [6.05, -66.25], [5.25, -65.15], [4.35, -64.35], [2.55, -64.20],
+          [1.45, -65.10], [0.75, -66.15], [1.25, -66.85], [2.05, -67.10], [3.95, -67.80], [5.50, -67.60]
+        ]
+      },
+      "Guayana Esequiba": {
+        label: [5.45, -59.75],
+        isEsequibo: true,
+        coords: [
+          [8.60, -60.05], [7.95, -59.05], [6.95, -58.35], [5.85, -58.30], [4.45, -58.55],
+          [3.15, -59.15], [1.95, -59.35], [1.65, -59.95], [2.75, -60.25], [4.25, -60.35],
+          [5.20, -60.75], [5.95, -61.40], [7.05, -61.35], [8.20, -61.45], [8.15, -60.35]
+        ]
+      }
+    };
+
+    const LAKE_MARACAIBO_POLY = [
+      [10.75, -71.55], [10.42, -71.38], [9.85, -71.08], [9.15, -71.22],
+      [9.08, -71.75], [9.68, -72.02], [10.35, -71.82]
+    ];
+
+    const ALL_25_STATES = Object.keys(VENEZUELA_STATE_POLYGONS).sort((a, b) => a.localeCompare(b, "es"));
+
+    function normalizeStateName(raw) {
+      if (!raw) return "";
+      let s = String(raw).trim().replace(/^Estado\s+/i, "");
+      if (/vargas/i.test(s)) return "La Guaira";
+      if (/esequib/i.test(s)) return "Guayana Esequiba";
+      const match = ALL_25_STATES.find(
+        k => k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") ===
+             s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      );
+      return match || s;
+    }
+
+    // =========================================================================
+    // GENERADOR DE DATOS DE PRUEBA REALISTAS (24 ESTADOS + GUAYANA ESEQUIBA)
+    // =========================================================================
+    const DEMO_POOL = {
+      nombres: [
+        "María Fernanda Rojas", "Carlos Eduardo Mendoza", "Yolanda Josefina Bracho", "José Gregorio Pérez",
+        "Valentina Sofía Giménez", "Luis Alberto Zambrano", "Ana Karina Morales", "Ricardo Antonio Silva",
+        "Génesis Alejandra Salazar", "Pedro Luis Castellanos", "Carmen Elena Quintero", "Miguel Ángel Torres",
+        "Daniela Patricia León", "Héctor José Navarro", "Sofía Isabel Delgado", "Andrés Felipe Vargas",
+        "Marisol del Valle Brito", "Roberto Carlos Medina", "Paola Andrea Contreras", "Javier Ignacio Rondón",
+        "Lilibeth Coromoto Díaz", "Oscar Eduardo Peña", "Beatriz Eugenia Herrera", "Fernando José Márquez",
+        "Claudia Marcela Gil", "Rafael Ernesto Lugo", "Gabriela Victoria Núñez", "Jesús Manuel Colmenares",
+        "Verónica Lucía Paredes", "Eduardo José Rangel", "Diego Alejandro Fuentes", "Patricia Carolina Méndez"
+      ],
+      ocupaciones: [
+        "Estudiante universitaria", "Docente de secundaria", "Ingeniero civil", "Médico", "Comerciante",
+        "Psicóloga", "Comunicadora social", "Abogada", "Productor agropecuario", "Desarrollador web",
+        "Enfermera", "Arquitecta", "Sociólogo", "Emprendedora", "Profesor universitario", "Contador público"
+      ],
+      generos: ["Femenino", "Masculino", "Femenino", "Masculino", "Otro", "Prefiero no responder"],
+      importancias: ["Muy importante", "Muy importante", "Muy importante", "Algo importante", "Poco importante"],
+      voluntarios: ["Sí", "Sí", "Sí", "Ns/nc", "No"],
+      formaciones: ["Definitivamente", "Definitivamente", "Posiblemente", "No creo"],
+      actores: [
+        "Las Universidades", "Las Iglesias", "El Poder Popular", "Los Medios de Comunicación",
+        "Las Redes Sociales", "Los Empresarios", "El gobierno", "La oposición", "Los Tribunales", "Todos"
+      ],
+      conocio: [
+        "Por una charla en la facultad de ciencias sociales.",
+        "Redes sociales institucionales del programa.",
+        "Invitación del gremio docente y comunidad universitaria.",
+        "Seminario virtual sobre cultura de paz y convivencia.",
+        "Cartelera informativa y boletín académico."
+      ],
+      venezuela: [
+        "Promover espacios de diálogo ciudadano sin polarización política.",
+        "Incluir la educación para la paz en todos los niveles escolares y universitarios.",
+        "Fortalecer la institucionalidad, la justicia imparcial y el respeto a los derechos humanos.",
+        "Fomentar la participación juvenil en acuerdos democráticos y transparencia pública.",
+        "Priorizar la educación, la salud y el desarrollo productivo por encima de diferencias partidistas."
+      ],
+      comunidad: [
+        "Crear mesas vecinales de mediación pacífica de conflictos.",
+        "Organizar jornadas deportivas, culturales y educativas para jóvenes.",
+        "Talleres de convivencia familiar y escolar en cada parroquia.",
+        "Recuperación participativa de plazas, parques y espacios comunes.",
+        "Redes solidarias de apoyo comunitario y círculos de escucha activa."
+      ],
+      universidades: [
+        "Es fundamental que la academia lidere iniciativas de cultura de paz con rigor y credibilidad.",
+        "Excelente iniciativa que devuelve el liderazgo cívico y social a las universidades.",
+        "Un paso necesario para reconstruir el tejido social y formar nuevos líderes democráticos.",
+        "Muy valioso que las universidades salgan de las aulas a acompañar a las comunidades."
+      ]
+    };
+
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    function createDemoRecord(forcedState = null) {
+      const estado = forcedState || pick(ALL_25_STATES);
+      const numActores = 2 + Math.floor(Math.random() * 3);
+      const selectedActores = new Set(["Las Universidades"]);
+      while (selectedActores.size < numActores) {
+        selectedActores.add(pick(DEMO_POOL.actores));
+      }
+      return {
+        nombre: pick(DEMO_POOL.nombres),
+        edad: 18 + Math.floor(Math.random() * 48),
+        genero: pick(DEMO_POOL.generos),
+        ocupacion: pick(DEMO_POOL.ocupaciones),
+        estado,
+        municipio: "Municipio Principal",
+        parroquia: "Parroquia Central",
+        localidad: `Sector ${estado}`,
+        conocio: pick(DEMO_POOL.conocio),
+        importancia: pick(DEMO_POOL.importancias),
+        actores: [...selectedActores],
+        venezuela: pick(DEMO_POOL.venezuela),
+        comunidad: pick(DEMO_POOL.comunidad),
+        universidades: pick(DEMO_POOL.universidades),
+        voluntario: pick(DEMO_POOL.voluntarios),
+        formacion: pick(DEMO_POOL.formaciones),
+        fechaHora: new Date(Date.now() - Math.floor(Math.random() * 14 * 86400000)).toISOString(),
+        isDemo: true
+      };
+    }
+
+    function generateDemoBatch(count = 50) {
+      const batch = [];
+      // Garantiza al menos 1 respuesta por cada una de las 25 entidades (incluyendo Guayana Esequiba)
+      if (count >= ALL_25_STATES.length) {
+        ALL_25_STATES.forEach(st => batch.push(createDemoRecord(st)));
+      }
+      while (batch.length < count) {
+        batch.push(createDemoRecord());
+      }
+      return batch;
+    }
+
+    // =========================================================================
+    // ESTADO GLOBAL Y PERSISTENCIA
+    // =========================================================================
+    let localResponses = loadStorage(STORAGE_KEY);
+    let demoResponses = loadStorage(DEMO_STORAGE_KEY);
+    let remoteResponses = [];
+    let activeQualField = "venezuela";
+    let svgMapInitialized = false;
+    const mapTransform = { scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
+    const charts = {};
+
+    // Si es la primera visita y no hay datos, precargamos 50 respuestas demo listas para mostrar
+    if (!localResponses.length && !demoResponses.length) {
+      demoResponses = generateDemoBatch(50);
+      saveStorage(DEMO_STORAGE_KEY, demoResponses);
+    }
+
+    function loadStorage(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveStorage(key, arr) {
+      try {
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+      }
+    }
+
+    function getAllDataset() {
+      return [...localResponses, ...remoteResponses, ...demoResponses];
+    }
+
+    // =========================================================================
+    // REFERENCIAS DEL DOM
+    // =========================================================================
+    const stateSelect = document.getElementById("estado");
+    const municipalitySelect = document.getElementById("municipio");
+    const parishSelect = document.getElementById("parroquia");
+    const geoStatus = document.getElementById("geoStatus");
+    const form = document.getElementById("survey");
+    const statusBox = document.getElementById("status");
+    const sendBtn = document.getElementById("sendBtn");
+    const fillDemoFormBtn = document.getElementById("fillDemoFormBtn");
+
+    const filterEstado = document.getElementById("filterEstado");
+    const filterGenero = document.getElementById("filterGenero");
+    const filterVoluntario = document.getElementById("filterVoluntario");
+    const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+    const qualSearch = document.getElementById("qualSearch");
+    const dashBanner = document.getElementById("dashBanner");
+    const navCountBadge = document.getElementById("navCountBadge");
+
+    const genDemo50Btn = document.getElementById("genDemo50Btn");
+    const addDemo15Btn = document.getElementById("addDemo15Btn");
+    const clearDemoBtn = document.getElementById("clearDemoBtn");
+    const syncSheetsBtn = document.getElementById("syncSheetsBtn");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+
+    function showDashBanner(msg, type = "info") {
+      dashBanner.textContent = msg;
+      dashBanner.className = `dash-banner show ${type}`;
+      clearTimeout(showDashBanner._t);
+      showDashBanner._t = setTimeout(() => dashBanner.classList.remove("show"), 5000);
+    }
+
+    function updateNavBadge() {
+      navCountBadge.textContent = getAllDataset().length;
+    }
+
+    function populateStateFilter() {
+      filterEstado.innerHTML = '<option value="">Todas las entidades (25)</option>';
+      ALL_25_STATES.forEach(st => {
+        const opt = document.createElement("option");
+        opt.value = st;
+        opt.textContent = st;
+        filterEstado.appendChild(opt);
+      });
+    }
+
+    function getFilteredData() {
+      const st = filterEstado.value;
+      const gen = filterGenero.value;
+      const vol = filterVoluntario.value;
+      return getAllDataset().filter(r => {
+        if (st && normalizeStateName(r.estado) !== st) return false;
+        if (gen && r.genero !== gen) return false;
+        if (vol && r.voluntario !== vol) return false;
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // CARGA DE DIVISIÓN POLÍTICO-TERRITORIAL (OPEN ADMIN DATA + GUAYANA ESEQUIBA)
+    // =========================================================================
+    let geo = { states: [], municipalities: [], parishes: [] };
+
+    function resetSelect(select, placeholder) {
+      select.innerHTML = "";
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = placeholder;
+      select.appendChild(opt);
+    }
+
+    function populateSelect(select, records, placeholder) {
+      resetSelect(select, placeholder);
+      records.sort((a, b) => a.name_local.localeCompare(b.name_local, "es"));
+      for (const item of records) {
+        const opt = document.createElement("option");
+        opt.value = item.name_local;
+        opt.textContent = item.name_local;
+        opt.dataset.id = item.id;
+        select.appendChild(opt);
+      }
+      select.disabled = records.length === 0;
+    }
+
+    async function loadGeography() {
+      try {
+        const [statesRes, municipalitiesRes, parishesRes] = await Promise.all([
+          fetch(GEO_API + "state.json"),
+          fetch(GEO_API + "municipality.json"),
+          fetch(GEO_API + "parish.json")
+        ]);
+        if (![statesRes, municipalitiesRes, parishesRes].every(r => r.ok)) {
+          throw new Error("No fue posible consultar el catálogo geográfico.");
+        }
+        const [statesData, municipalitiesData, parishesData] = await Promise.all([
+          statesRes.json(), municipalitiesRes.json(), parishesRes.json()
+        ]);
+        geo.states = statesData.entities || statesData.data?.state || [];
+        geo.municipalities = municipalitiesData.entities || municipalitiesData.data?.municipality || [];
+        geo.parishes = parishesData.entities || parishesData.data?.parish || [];
+
+        // Asegurar que Guayana Esequiba esté presente en el catálogo
+        if (!geo.states.some(s => /esequib/i.test(s.name_local))) {
+          geo.states.push({ id: "ve-esequibo", name_local: "Guayana Esequiba" });
+          geo.municipalities.push({ id: "ve-esequibo-mun", parent_id: "ve-esequibo", name_local: "Tumeremo / Guayana Esequiba" });
+          geo.parishes.push({ id: "ve-esequibo-par", parent_id: "ve-esequibo-mun", name_local: "Capital Guayana Esequiba" });
+        }
+
+        populateSelect(stateSelect, geo.states, "Seleccione un estado");
+        geoStatus.textContent = `${geo.states.length} entidades territoriales, ${geo.municipalities.length} municipios y ${geo.parishes.length} parroquias disponibles.`;
+      } catch (err) {
+        // Fallback offline con las 25 entidades para que el formulario siempre funcione en la demo
+        geo.states = ALL_25_STATES.map((name, i) => ({ id: `st-${i}`, name_local: name }));
+        geo.municipalities = geo.states.map(s => ({ id: `mun-${s.id}`, parent_id: s.id, name_local: `Municipio Capital (${s.name_local})` }));
+        geo.parishes = geo.municipalities.map(m => ({ id: `par-${m.id}`, parent_id: m.id, name_local: "Parroquia Central" }));
+        populateSelect(stateSelect, geo.states, "Seleccione un estado");
+        geoStatus.textContent = "Catálogo territorial cargado en modo local (24 estados + Guayana Esequiba).";
+      }
+    }
+
+    stateSelect.addEventListener("change", () => {
+      const selected = geo.states.find(x => x.name_local === stateSelect.value);
+      const rows = selected ? geo.municipalities.filter(x => x.parent_id === selected.id) : [];
+      populateSelect(municipalitySelect, rows, selected ? "Seleccione un municipio" : "Seleccione primero un estado");
+      resetSelect(parishSelect, "Seleccione primero un municipio");
+      parishSelect.disabled = true;
+    });
+
+    municipalitySelect.addEventListener("change", () => {
+      const stObj = geo.states.find(s => s.name_local === stateSelect.value);
+      const selected = geo.municipalities.find(x => x.name_local === municipalitySelect.value && x.parent_id === stObj?.id);
+      const rows = selected ? geo.parishes.filter(x => x.parent_id === selected.id) : [];
+      populateSelect(parishSelect, rows, selected ? "Seleccione una parroquia" : "Seleccione primero un municipio");
+    });
+
+    loadGeography();
+
+    // =========================================================================
+    // AUTOCOMPLETAR FORMULARIO CON DATOS DE PRUEBA (DEMO EN VIVO)
+    // =========================================================================
+    fillDemoFormBtn.addEventListener("click", () => {
+      const sample = createDemoRecord();
+      document.getElementById("nombre").value = sample.nombre;
+      document.getElementById("edad").value = sample.edad;
+      document.getElementById("genero").value = sample.genero;
+      document.getElementById("ocupacion").value = sample.ocupacion;
+
+      // Seleccionar estado, municipio y parroquia en cascada
+      const stateOpt = [...stateSelect.options].find(o => normalizeStateName(o.value) === sample.estado) || stateSelect.options[1];
+      if (stateOpt) {
+        stateSelect.value = stateOpt.value;
+        stateSelect.dispatchEvent(new Event("change"));
+        if (municipalitySelect.options.length > 1) {
+          municipalitySelect.selectedIndex = 1;
+          municipalitySelect.dispatchEvent(new Event("change"));
+        }
+        if (parishSelect.options.length > 1) {
+          parishSelect.selectedIndex = 1;
+        }
+      }
+
+      document.getElementById("localidad").value = sample.localidad;
+      document.getElementById("conocio").value = sample.conocio;
+      document.getElementById("venezuela").value = sample.venezuela;
+      document.getElementById("comunidad").value = sample.comunidad;
+      document.getElementById("universidades").value = sample.universidades;
+
+      // Radios
+      const setRadio = (name, val) => {
+        const el = form.querySelector(`input[name="${name}"][value="${val}"]`);
+        if (el) el.checked = true;
+      };
+      setRadio("importancia", sample.importancia);
+      setRadio("voluntario", sample.voluntario);
+      setRadio("formacion", sample.formacion);
+
+      // Checkboxes de actores
+      form.querySelectorAll('input[name="actores"]').forEach(cb => {
+        cb.checked = sample.actores.includes(cb.value);
+      });
+
+      statusBox.className = "status info";
+      statusBox.textContent = "Formulario completado con datos de prueba. Pulsa «Enviar respuestas» para registrarlo en el Panel de Reportes.";
+    });
+
+    // =========================================================================
+    // ENVÍO DEL FORMULARIO (LOCALSTORAGE + GOOGLE APPS SCRIPT)
+    // =========================================================================
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      statusBox.className = "status";
+      statusBox.textContent = "";
+
+      if (!form.reportValidity()) return;
+      const selectedActors = [...document.querySelectorAll('input[name="actores"]:checked')].map(x => x.value);
+      if (!selectedActors.length) {
+        statusBox.className = "status err";
+        statusBox.textContent = "Seleccione al menos una opción en la pregunta 5.";
+        document.getElementById("actores").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.estado = normalizeStateName(data.estado);
+      data.edad = Number(data.edad) || 0;
+      data.actores = selectedActors;
+      data.fechaHora = new Date().toISOString();
+      data.formulario = "Cuestionario Universitario sobre la Paz y la Convivencia Democrática";
+      data.isDemo = false;
+
+      // Guardar inmediatamente en localStorage para reflejarse en el Panel de Reportes
+      localResponses.unshift(data);
+      saveStorage(STORAGE_KEY, localResponses);
+      updateNavBadge();
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Enviando...";
+      try {
+        if (!GOOGLE_SCRIPT_URL.startsWith("PEGA_AQUI")) {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(data)
+          });
+        }
+        statusBox.className = "status ok";
+        statusBox.textContent = "✅ Respuesta registrada correctamente. Ya puedes visualizarla en el «Panel de Reportes».";
+        form.reset();
+        resetSelect(municipalitySelect, "Seleccione primero un estado");
+        municipalitySelect.disabled = true;
+        resetSelect(parishSelect, "Seleccione primero un municipio");
+        parishSelect.disabled = true;
+        statusBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (error) {
+        statusBox.className = "status ok";
+        statusBox.textContent = "✅ Respuesta guardada localmente en el Panel de Reportes (no se pudo conectar con Google Sheets).";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Enviar respuestas";
+      }
+    });
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE PESTAÑAS
+    // =========================================================================
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const views = document.querySelectorAll(".view");
+
+    function switchView(targetId) {
+      tabBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.view === targetId));
+      views.forEach(v => v.classList.toggle("active", v.id === targetId));
+      if (targetId === "viewDash") {
+        initSvgMapIfNeeded();
+        renderDashboard();
+      }
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // =========================================================================
+    // MAPA INTERACTIVO SVG DE VENEZUELA (24 ESTADOS + GUAYANA ESEQUIBA)
+    // =========================================================================
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const MAP_BOUNDS = { minLng: -73.5, maxLng: -57.9, minLat: 0.5, maxLat: 12.4 };
+
+    function projectCoords(lat, lng) {
+      const padX = 34, padY = 30, w = 792, h = 528;
+      const x = padX + ((lng - MAP_BOUNDS.minLng) / (MAP_BOUNDS.maxLng - MAP_BOUNDS.minLng)) * w;
+      const y = padY + ((MAP_BOUNDS.maxLat - lat) / (MAP_BOUNDS.maxLat - MAP_BOUNDS.minLat)) * h;
+      return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+    }
+
+    function coordsToPath(coords) {
+      return coords.map((pt, i) => {
+        const [x, y] = projectCoords(pt[0], pt[1]);
+        return `${i === 0 ? "M" : "L"}${x},${y}`;
+      }).join(" ") + " Z";
+    }
+
+    function applyMapTransform() {
+      const vp = document.getElementById("mapViewport");
+      if (vp) {
+        vp.setAttribute("transform", `translate(${mapTransform.x}, ${mapTransform.y}) scale(${mapTransform.scale})`);
+      }
+    }
+
+    function zoomMap(delta) {
+      const next = Math.min(2.6, Math.max(0.85, mapTransform.scale + delta));
+      const cx = 430, cy = 310;
+      const ratio = next / mapTransform.scale;
+      mapTransform.x = cx - (cx - mapTransform.x) * ratio;
+      mapTransform.y = cy - (cy - mapTransform.y) * ratio;
+      mapTransform.scale = next;
+      applyMapTransform();
+    }
+
+    function resetMapTransform() {
+      mapTransform.scale = 1;
+      mapTransform.x = 0;
+      mapTransform.y = 0;
+      applyMapTransform();
+    }
+
+    function getChoroplethColor(count) {
+      if (count === 0) return "#e2e8f0";
+      if (count === 1) return "#bfdbfe";
+      if (count === 2) return "#60a5fa";
+      if (count <= 4) return "#2563eb";
+      return "#12345a";
+    }
+
+    function initSvgMapIfNeeded() {
+      if (svgMapInitialized) return;
+      svgMapInitialized = true;
+
+      const graticuleG = document.getElementById("mapGraticule");
+      const waterG = document.getElementById("mapWaterLayer");
+
+      // Retícula geográfica
+      for (let lng = -72; lng <= -58; lng += 3) {
+        const [x] = projectCoords(6, lng);
+        const line = document.createElementNS(SVG_NS, "line");
+        line.setAttribute("x1", x); line.setAttribute("y1", 10);
+        line.setAttribute("x2", x); line.setAttribute("y2", 610);
+        line.setAttribute("stroke", "#bcd2e6"); line.setAttribute("stroke-width", "0.8");
+        line.setAttribute("stroke-dasharray", "4,4");
+        graticuleG.appendChild(line);
+      }
+      for (let lat = 2; lat <= 12; lat += 2) {
+        const [, y] = projectCoords(lat, -66);
+        const line = document.createElementNS(SVG_NS, "line");
+        line.setAttribute("x1", 10); line.setAttribute("y1", y);
+        line.setAttribute("x2", 850); line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#bcd2e6"); line.setAttribute("stroke-width", "0.8");
+        line.setAttribute("stroke-dasharray", "4,4");
+        graticuleG.appendChild(line);
+      }
+
+      // Lago de Maracaibo
+      const lakePath = document.createElementNS(SVG_NS, "path");
+      lakePath.setAttribute("d", coordsToPath(LAKE_MARACAIBO_POLY));
+      lakePath.setAttribute("fill", "#d6eaf8");
+      lakePath.setAttribute("stroke", "#60a5fa");
+      lakePath.setAttribute("stroke-width", "1.1");
+      lakePath.setAttribute("pointer-events", "none");
+      waterG.appendChild(lakePath);
+
+      // Controles de zoom y arrastre
+      document.getElementById("zoomInBtn").addEventListener("click", () => zoomMap(0.28));
+      document.getElementById("zoomOutBtn").addEventListener("click", () => zoomMap(-0.28));
+      document.getElementById("zoomResetBtn").addEventListener("click", resetMapTransform);
+      document.getElementById("mapResetFilterBtn").addEventListener("click", () => {
+        filterEstado.value = "";
+        renderDashboard();
+      });
+
+      const svgEl = document.getElementById("veSvgMap");
+      const getClientPt = e => (e.touches ? e.touches[0] : e);
+
+      const onStart = e => {
+        if (e.target.closest(".state-poly")) return;
+        const pt = getClientPt(e);
+        mapTransform.dragging = true;
+        mapTransform.startX = pt.clientX - mapTransform.x;
+        mapTransform.startY = pt.clientY - mapTransform.y;
+      };
+      const onMove = e => {
+        if (!mapTransform.dragging) return;
+        const pt = getClientPt(e);
+        mapTransform.x = pt.clientX - mapTransform.startX;
+        mapTransform.y = pt.clientY - mapTransform.startY;
+        applyMapTransform();
+      };
+      const onEnd = () => { mapTransform.dragging = false; };
+
+      svgEl.addEventListener("mousedown", onStart);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onEnd);
+      svgEl.addEventListener("touchstart", onStart, { passive: true });
+      svgEl.addEventListener("touchmove", onMove, { passive: true });
+      svgEl.addEventListener("touchend", onEnd);
+    }
+
+    function showMapTooltip(evt, stats) {
+      const wrap = document.getElementById("svgMapWrap");
+      const tooltip = document.getElementById("mapTooltip");
+      const rect = wrap.getBoundingClientRect();
+      const pt = evt.touches ? evt.touches[0] : evt;
+      const halfW = Math.min(105, (rect.width - 20) / 2);
+      const left = Math.max(halfW + 8, Math.min(rect.width - halfW - 8, pt.clientX - rect.left));
+      const top = Math.max(92, Math.min(rect.height - 16, pt.clientY - rect.top));
+
+      tooltip.innerHTML = `
+        <h4>${escapeHtml(stats.stateName)}</h4>
+        <div class="map-tooltip-row"><span>Respuestas:</span><strong>${stats.count} (${stats.pct}%)</strong></div>
+        <div class="map-tooltip-row"><span>Paz "Muy importante":</span><strong>${stats.muyImp}%</strong></div>
+        <div class="map-tooltip-row"><span>Voluntariado "Sí":</span><strong>${stats.volSi}%</strong></div>
+      `;
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+      tooltip.classList.add("show");
+    }
+
+    function hideMapTooltip() {
+      const tooltip = document.getElementById("mapTooltip");
+      if (tooltip) tooltip.classList.remove("show");
+    }
+
+    function updateMap(filteredData) {
+      const statesG = document.getElementById("mapStatesLayer");
+      const labelsG = document.getElementById("mapLabelsLayer");
+      if (!statesG || !labelsG) return;
+
+      statesG.innerHTML = "";
+      labelsG.innerHTML = "";
+
+      // Para que el mapa muestre la distribución de todos los estados incluso cuando uno está seleccionado,
+      // calculamos el mapa base aplicando solo género y voluntariado.
+      const gen = filterGenero.value;
+      const vol = filterVoluntario.value;
+      const mapBaseData = getAllDataset().filter(r => {
+        if (gen && r.genero !== gen) return false;
+        if (vol && r.voluntario !== vol) return false;
+        return true;
+      });
+
+      const selectedState = filterEstado.value;
+      const banner = document.getElementById("selectedStateBanner");
+      document.getElementById("selectedStateName").textContent = selectedState;
+      banner.classList.toggle("show", Boolean(selectedState));
+
+      const totalBase = mapBaseData.length;
+      const byState = {};
+      ALL_25_STATES.forEach(st => { byState[st] = []; });
+      mapBaseData.forEach(r => {
+        const st = normalizeStateName(r.estado);
+        if (byState[st]) byState[st].push(r);
+      });
+
+      const stateStatsList = [];
+
+      Object.entries(VENEZUELA_STATE_POLYGONS).forEach(([stateName, def]) => {
+        const rows = byState[stateName] || [];
+        const count = rows.length;
+        const pct = totalBase ? Math.round((count / totalBase) * 100) : 0;
+        const muyImp = count ? Math.round((rows.filter(r => r.importancia === "Muy importante").length / count) * 100) : 0;
+        const volSi = count ? Math.round((rows.filter(r => r.voluntario === "Sí").length / count) * 100) : 0;
+        const stats = { stateName, count, pct, muyImp, volSi };
+        stateStatsList.push(stats);
+
+        const isSelected = selectedState === stateName;
+        const isDimmed = Boolean(selectedState) && !isSelected;
+        const fillColor = getChoroplethColor(count);
+        const pathD = coordsToPath(def.coords);
+
+        // Polígono principal del estado
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("d", pathD);
+        path.setAttribute("data-state", stateName);
+        path.setAttribute("fill", fillColor);
+        path.setAttribute("stroke", "#ffffff");
+        path.setAttribute("stroke-width", "1.3");
+        path.setAttribute("stroke-linejoin", "round");
+        path.setAttribute("class", `state-poly${isSelected ? " selected" : ""}${isDimmed ? " dimmed" : ""}`);
+
+        path.addEventListener("mousemove", e => showMapTooltip(e, stats));
+        path.addEventListener("mouseenter", e => showMapTooltip(e, stats));
+        path.addEventListener("mouseleave", hideMapTooltip);
+        path.addEventListener("touchstart", e => showMapTooltip(e, stats), { passive: true });
+        path.addEventListener("click", () => {
+          filterEstado.value = (filterEstado.value === stateName) ? "" : stateName;
+          hideMapTooltip();
+          renderDashboard();
+        });
+        statesG.appendChild(path);
+
+        // Patrón diagonal sutil sobre Guayana Esequiba
+        if (def.isEsequibo) {
+          const hatch = document.createElementNS(SVG_NS, "path");
+          hatch.setAttribute("d", pathD);
+          hatch.setAttribute("fill", "url(#esequiboHatch)");
+          hatch.setAttribute("pointer-events", "none");
+          statesG.appendChild(hatch);
+        }
+
+        // Etiqueta del estado
+        const [lx, ly] = projectCoords(def.label[0], def.label[1]);
+        const text = document.createElementNS(SVG_NS, "text");
+        text.setAttribute("x", lx);
+        text.setAttribute("y", ly);
+        text.setAttribute("class", "state-label");
+        const darkFill = isSelected || count >= 3;
+        text.setAttribute("fill", darkFill ? "#ffffff" : "#12345a");
+        text.setAttribute("font-size", stateName === "Distrito Capital" || stateName === "La Guaira" ? "8" : "9.5");
+        text.setAttribute("font-weight", isSelected || def.isEsequibo ? "700" : "600");
+        if (isDimmed) text.setAttribute("opacity", "0.55");
+        const shortName = stateName === "Distrito Capital" ? "DC" : (stateName === "Guayana Esequiba" ? "Guayana Esequiba" : stateName);
+        text.textContent = count > 0 ? `${shortName} (${count})` : shortName;
+        labelsG.appendChild(text);
+      });
+
+      updateRanking(stateStatsList, selectedState);
+    }
+
+    function updateRanking(stateStatsList, selectedState) {
+      const container = document.getElementById('rankingList');
+      if (!container) return;
+
+      const sorted = stateStatsList
+        .filter(s => s.count > 0)
+        .sort((a, b) => b.count - a.count || a.stateName.localeCompare(b.stateName, 'es'));
+
+      if (!sorted.length) {
+        container.innerHTML = '<div class="empty-state" style="padding:16px;">Sin respuestas registradas con los filtros actuales.</div>';
+        return;
+      }
+
+      const maxCount = sorted[0].count || 1;
+      container.innerHTML = sorted.map((s, idx) => `
+        <div class="ranking-item${selectedState === s.stateName ? ' active' : ''}" data-state="${escapeHtml(s.stateName)}">
+          <div class="ranking-head">
+            <span>${idx + 1}. ${escapeHtml(s.stateName)}</span>
+            <span>${s.count} (${s.pct}%)</span>
+          </div>
+          <div class="ranking-bar-bg">
+            <div class="ranking-bar-fill" style="width:${Math.round((s.count / maxCount) * 100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.ranking-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const st = item.dataset.state;
+          filterEstado.value = (filterEstado.value === st) ? '' : st;
+          renderDashboard();
+        });
+      });
+    }
+
+    function updateKPIs(data) {
+      const total = data.length;
+      const edades = data.map(r => Number(r.edad)).filter(n => n > 0);
+      const avgEdad = edades.length ? (edades.reduce((a, b) => a + b, 0) / edades.length).toFixed(1) : "0";
+      const impMuy = total ? Math.round((data.filter(r => r.importancia === "Muy importante").length / total) * 100) : 0;
+      const volSi = total ? Math.round((data.filter(r => r.voluntario === "Sí").length / total) * 100) : 0;
+      const uniqueStates = new Set(data.map(r => normalizeStateName(r.estado)).filter(Boolean)).size;
+      const realCount = localResponses.length + remoteResponses.length;
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiTotalSub").textContent = `${realCount} reales · ${demoResponses.length} demo`;
+      document.getElementById("kpiEdad").textContent = avgEdad;
+      document.getElementById("kpiImportancia").textContent = `${impMuy}%`;
+      document.getElementById("kpiVoluntario").textContent = `${volSi}%`;
+      document.getElementById("kpiEstados").textContent = `${uniqueStates} / 25`;
+    }
+
+    function renderChart(id, config) {
+      if (charts[id]) {
+        charts[id].destroy();
+      }
+      const ctx = document.getElementById(id).getContext('2d');
+      charts[id] = new Chart(ctx, config);
+    }
+
+    function updateCharts(data) {
+      const palette = ['#12345a', '#1e5b91', '#c7a45b', '#5b9bd5', '#8fa3b8', '#d9c28c'];
+
+      // 1. Importancia de la paz (Dona)
+      const impLabels = ['Muy importante', 'Algo importante', 'Poco importante', 'Nada importante'];
+      const impValues = impLabels.map(l => data.filter(r => r.importancia === l).length);
+      renderChart('chartImportancia', {
+        type: 'doughnut',
+        data: {
+          labels: impLabels,
+          datasets: [{ data: impValues, backgroundColor: ['#12345a', '#1e5b91', '#c7a45b', '#cbd5e1'], borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      // 2. Voluntariado ciudadano (Dona)
+      const volLabels = ['Sí', 'No', 'Ns/nc'];
+      const volValues = volLabels.map(l => data.filter(r => r.voluntario === l).length);
+      renderChart('chartVoluntario', {
+        type: 'doughnut',
+        data: {
+          labels: volLabels,
+          datasets: [{ data: volValues, backgroundColor: ['#1e5b91', '#a12626', '#c7a45b'], borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      // 3. Actores que promueven la paz (Barras horizontales ordenadas)
+      const actorCounts = {};
+      data.forEach(r => {
+        const list = Array.isArray(r.actores) ? r.actores : String(r.actores || '').split(',').map(s => s.trim()).filter(Boolean);
+        list.forEach(a => { actorCounts[a] = (actorCounts[a] || 0) + 1; });
+      });
+      const sortedActors = Object.entries(actorCounts).sort((a, b) => b[1] - a[1]);
+      renderChart('chartActores', {
+        type: 'bar',
+        data: {
+          labels: sortedActors.map(x => x[0]),
+          datasets: [{
+            label: 'Menciones',
+            data: sortedActors.map(x => x[1]),
+            backgroundColor: sortedActors.map((_, i) => i < 3 ? '#12345a' : (i < 6 ? '#1e5b91' : '#c7a45b')),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+
+      // 4. Formación académica (Barras verticales)
+      const formLabels = ['Definitivamente', 'Posiblemente', 'No creo'];
+      const formValues = formLabels.map(l => data.filter(r => r.formacion === l).length);
+      renderChart('chartFormacion', {
+        type: 'bar',
+        data: {
+          labels: formLabels,
+          datasets: [{ label: 'Respuestas', data: formValues, backgroundColor: ['#12345a', '#c7a45b', '#94a3b8'], borderRadius: 6 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+
+      // 5. Distribución por Género (Dona)
+      const genLabels = ['Femenino', 'Masculino', 'Otro', 'Prefiero no responder'];
+      const genValues = genLabels.map(l => data.filter(r => r.genero === l).length);
+      renderChart('chartGenero', {
+        type: 'doughnut',
+        data: {
+          labels: genLabels,
+          datasets: [{ data: genValues, backgroundColor: palette, borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      // 6. Distribución por Rango de Edad (Barras)
+      const ageBuckets = { '18-25': 0, '26-35': 0, '36-45': 0, '46-60': 0, '60+': 0 };
+      data.forEach(r => {
+        const e = Number(r.edad);
+        if (!e) return;
+        if (e <= 25) ageBuckets['18-25']++;
+        else if (e <= 35) ageBuckets['26-35']++;
+        else if (e <= 45) ageBuckets['36-45']++;
+        else if (e <= 60) ageBuckets['46-60']++;
+        else ageBuckets['60+']++;
+      });
+      renderChart('chartEdad', {
+        type: 'bar',
+        data: {
+          labels: Object.keys(ageBuckets),
+          datasets: [{ label: 'Participantes', data: Object.values(ageBuckets), backgroundColor: '#1e5b91', borderRadius: 6 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function updateQualitative(data) {
+      const term = qualSearch.value.trim().toLowerCase();
+      const filtered = data.filter(r => {
+        const text = String(r[activeQualField] || '').trim();
+        if (!text) return false;
+        if (!term) return true;
+        return (
+          text.toLowerCase().includes(term) ||
+          String(r.nombre || '').toLowerCase().includes(term) ||
+          String(r.estado || '').toLowerCase().includes(term)
+        );
+      });
+
+      document.getElementById('qualCount').textContent = `${filtered.length} respuestas`;
+      const container = document.getElementById('qualList');
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">No hay respuestas cualitativas que coincidan con los filtros actuales.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => `
+        <article class="qual-item">
+          <div class="qual-meta">
+            <strong>${escapeHtml(r.nombre || 'Anónimo')}</strong>
+            <span>${escapeHtml(normalizeStateName(r.estado) || 'Sin estado')} · ${escapeHtml(r.edad || '-')} años · ${escapeHtml(r.genero || '')}</span>
+          </div>
+          <p class="qual-text">${escapeHtml(r[activeQualField])}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderDashboard() {
+      const data = getFilteredData();
+      updateNavBadge();
+      updateKPIs(data);
+      updateMap(data);
+      updateCharts(data);
+      updateQualitative(data);
+    }
+
+    // Eventos de filtros y controles del Dashboard
+    [filterEstado, filterGenero, filterVoluntario].forEach(el => {
+      el.addEventListener('change', renderDashboard);
+    });
+
+    clearFiltersBtn.addEventListener('click', () => {
+      filterEstado.value = '';
+      filterGenero.value = '';
+      filterVoluntario.value = '';
+      qualSearch.value = '';
+      renderDashboard();
+    });
+
+    document.querySelectorAll('.qual-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.qual-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeQualField = btn.dataset.field;
+        updateQualitative(getFilteredData());
+      });
+    });
+
+    qualSearch.addEventListener("input", () => updateQualitative(getFilteredData()));
+
+    // Controles de demostración en vivo
+    genDemo50Btn.addEventListener("click", () => {
+      demoResponses = generateDemoBatch(50);
+      saveStorage(DEMO_STORAGE_KEY, demoResponses);
+      renderDashboard();
+      showDashBanner("🧪 Se generaron 50 respuestas de demostración distribuidas en los 24 estados + Guayana Esequiba.", "ok");
+    });
+
+    addDemo15Btn.addEventListener("click", () => {
+      demoResponses = [...generateDemoBatch(15), ...demoResponses];
+      saveStorage(DEMO_STORAGE_KEY, demoResponses);
+      renderDashboard();
+      showDashBanner(`➕ Se agregaron 15 respuestas demo adicionales (Total demo: ${demoResponses.length}).`, "ok");
+    });
+
+    clearDemoBtn.addEventListener("click", () => {
+      demoResponses = [];
+      saveStorage(DEMO_STORAGE_KEY, demoResponses);
+      renderDashboard();
+      showDashBanner("🗑️ Datos de demostración eliminados. Se conservan tus respuestas reales enviadas.", "info");
+    });
+
+    // Sincronizar con Google Sheets (GET)
+    syncSheetsBtn.addEventListener('click', async () => {
+      if (GOOGLE_SCRIPT_URL.startsWith('PEGA_AQUI')) {
+        showDashBanner('Configura la constante GOOGLE_SCRIPT_URL en el archivo index.html para sincronizar con Google Sheets.', 'info');
+        return;
+      }
+      syncSheetsBtn.disabled = true;
+      syncSheetsBtn.textContent = '⏳ Sincronizando...';
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        if (!res.ok) throw new Error('Respuesta no válida del servidor');
+        const json = await res.json();
+        const rows = Array.isArray(json) ? json : (json.data || json.records || []);
+        remoteResponses = rows.map(r => ({
+          ...r,
+          estado: normalizeStateName(r.estado),
+          edad: Number(r.edad) || 0,
+          actores: Array.isArray(r.actores) ? r.actores : String(r.actores || '').split(',').map(s => s.trim()).filter(Boolean)
+        }));
+        renderDashboard();
+        showDashBanner(`Sincronización completada: ${remoteResponses.length} registros cargados desde Google Sheets.`, 'ok');
+      } catch (err) {
+        showDashBanner('No se pudo sincronizar con Google Sheets. Verifica que tu Apps Script implemente doGet() devolviendo JSON.', 'err');
+      } finally {
+        syncSheetsBtn.disabled = false;
+        syncSheetsBtn.textContent = '🔄 Sincronizar Google Sheets';
+      }
+    });
+
+    // Exportar CSV
+    exportCsvBtn.addEventListener('click', () => {
+      const data = getFilteredData();
+      if (!data.length) {
+        showDashBanner('No hay datos para exportar con los filtros actuales.', 'err');
+        return;
+      }
+      const headers = [
+        'FechaHora', 'Nombre', 'Edad', 'Genero', 'Ocupacion', 'Estado', 'Municipio', 'Parroquia', 'Localidad',
+        'Conocimiento', 'Importancia', 'Actores', 'PropuestasVenezuela', 'PropuestasComunidad',
+        'OpinionUniversidades', 'Voluntario', 'Formacion'
+      ];
+      const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.join(',')];
+      data.forEach(r => {
+        const actoresStr = Array.isArray(r.actores) ? r.actores.join('; ') : (r.actores || '');
+        lines.push([
+          r.fechaHora, r.nombre, r.edad, r.genero, r.ocupacion, normalizeStateName(r.estado),
+          r.municipio, r.parroquia, r.localidad, r.conocio, r.importancia, actoresStr,
+          r.venezuela, r.comunidad, r.universidades, r.voluntario, r.formacion
+        ].map(csvCell).join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reporte_universidad_paz_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showDashBanner(`Archivo CSV exportado con ${data.length} registros.`, 'ok');
+    });
+
+    // Inicialización al cargar
+    populateStateFilter();
+    updateNavBadge();
+  </script>
+</body>
+</html>
